@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youssef 🎂 عيد ميلاد</title>
+<meta property="og:title" content="Youssef 🎂">
+<meta property="og:description" content="العد التنازلي لعيد ميلاد أغلى ابن عمة 💙">
+<meta name="theme-color" content="#050b1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;900&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#050b1f;
+  --panel:#0c1635;
+  --gold:#e0b85a;
+  --gold-light:#fbe7a6;
+  --gold-dark:#8d6c25;
+  --text:#eef1ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;
+  background:radial-gradient(ellipse at 50% 0%,#14235a 0%,var(--night) 65%);
+  color:var(--text);
+  min-height:100vh;min-height:100dvh;
+  display:flex;align-items:center;justify-content:center;
+  padding:24px 16px;overflow-x:hidden;
+}
+.wrap{width:100%;max-width:860px;text-align:center}
+.frame{
+  border:1px solid var(--gold-dark);border-radius:22px;
+  padding:clamp(26px,5vw,56px) clamp(14px,4vw,48px);
+  background:linear-gradient(180deg,rgba(224,184,90,.07),transparent);
+  box-shadow:0 0 70px rgba(80,110,255,.15);
+  animation:rise 1s ease both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.name{
+  font-family:'Great Vibes','Brush Script MT',cursive;
+  font-weight:400;
+  font-size:clamp(3.6rem,17vw,8rem);
+  line-height:1.15;direction:ltr;
+  background:linear-gradient(100deg,var(--gold-dark),var(--gold-light) 35%,var(--gold) 55%,var(--gold-light) 80%,var(--gold-dark));
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  animation:shine 6s linear infinite;
+}
+@keyframes shine{from{background-position:0 0}to{background-position:-220% 0}}
+.msg{
+  margin:14px auto 0;max-width:30em;
+  font-weight:900;font-size:clamp(1.15rem,4.4vw,1.9rem);line-height:1.8;
+  color:var(--gold-light);
+}
+.date{margin-top:8px;color:var(--gold);font-weight:600;font-size:clamp(.9rem,3vw,1.1rem);opacity:.85}
+.timer{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:clamp(8px,2vw,20px);margin:clamp(26px,5vw,44px) 0 0;direction:ltr;
+}
+.box{
+  background:var(--panel);border:1px solid var(--gold-dark);border-radius:14px;
+  padding:clamp(14px,3.5vw,26px) 4px;
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+}
+.box:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 8px 28px rgba(224,184,90,.2)}
+.num{display:block;font-weight:900;font-size:clamp(1.9rem,8vw,3.8rem);line-height:1.1;color:var(--gold-light);font-variant-numeric:tabular-nums;transition:transform .25s}
+.num.tick{transform:scale(1.08)}
+.label{display:block;margin-top:6px;font-weight:600;font-size:clamp(.8rem,2.6vw,1.05rem);color:var(--gold)}
+.done{display:none}
+.finished .timer{display:none}
+.finished .done{display:block;margin-top:30px;font-weight:900;font-size:clamp(1.8rem,7vw,3rem);color:var(--gold-light);animation:pop 1.2s ease infinite alternate}
+@keyframes pop{from{transform:scale(1)}to{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="frame" id="frame">
+    <h1 class="name">Youssef</h1>
+    <p class="msg">يا أغلى ابن عمة في الدنيا، عيد ميلادك نور الدنيا كلها 💙✨</p>
+    <p class="date">14 مارس 2027</p>
+
+    <div class="timer" role="timer" aria-live="off">
+      <div class="box"><span class="num" id="d">00</span><span class="label">يوم</span></div>
+      <div class="box"><span class="num" id="h">00</span><span class="label">ساعة</span></div>
+      <div class="box"><span class="num" id="m">00</span><span class="label">دقيقة</span></div>
+      <div class="box"><span class="num" id="s">00</span><span class="label">ثانية</span></div>
+    </div>
+
+    <div class="done">كل سنة وأنت طيب يا يوسف 🎉🎂</div>
+  </section>
+</main>
+
+<script>
+// منتصف ليل 14/3/2027 بتوقيت مصر (UTC+2 في مارس)
+const target = new Date("2027-03-14T00:00:00+02:00").getTime();
+const el = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+let lastSec = null;
+
+function update() {
+  const diff = target - Date.now();
+  if (diff <= 0) {
+    document.getElementById("frame").classList.add("finished");
+    clearInterval(timer);
+    return;
+  }
+  const secs = Math.floor(diff / 1000);
+  el("d").textContent = pad(Math.floor(secs / 86400));
+  el("h").textContent = pad(Math.floor((secs % 86400) / 3600));
+  el("m").textContent = pad(Math.floor((secs % 3600) / 60));
+  const s = secs % 60;
+  el("s").textContent = pad(s);
+  if (lastSec !== s) {
+    const n = el("s");
+    n.classList.add("tick");
+    setTimeout(() => n.classList.remove("tick"), 200);
+    lastSec = s;
+  }
+}
+update();
+const timer = setInterval(update, 1000);
+</script>
+</body>
+</html>
